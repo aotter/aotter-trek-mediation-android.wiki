@@ -1,4 +1,4 @@
-未來遵循 git flow 
+未來遵循 git flow：
 feature -> develop -> release（每次合併都需要 PR ）
 
 根據 20240305 Trek 會議記錄決定-> 
