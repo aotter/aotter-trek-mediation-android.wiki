@@ -1,0 +1,5 @@
+未來遵循 git flow 
+feature -> develop -> release
+
+根據 20240305 Trek 會議記錄決定-> 
+未來每次 Trek SDK release 新的版號，同步更新 Trek Mediation SDK 版號。
