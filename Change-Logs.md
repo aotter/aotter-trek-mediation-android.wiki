@@ -4,7 +4,13 @@ https://aotter.gitbook.io/android/support/change-logs
 mediation 套件的 POM 會宣告配對的 `trek-ads` 版本，由 Gradle 自動拉入，接入端不用自己加 `trek-ads`。版本配對與 Google Mobile Ads SDK 相容性見 [COMPATIBILITY.md](https://github.com/aotter/aotter-trek-mediation-android/blob/release/COMPATIBILITY.md)。
 
 # Release
-### 2026/11/05 - Mediation `5.6.5`（Recommend）
+### 2026/11/17 - Mediation `5.6.6`（Recommend）
+- 搭配 `trek-ads` 5.6.6
+- `trek-ads` 5.6.6：修正 App 用 R8 full mode（Android Gradle Plugin 8.0 起預設）壓縮後，每個 Trek 請求都在執行時失敗、AdMob 與 Ad Manager 只收到 no fill 的問題；`trek-ads` 自帶需要的 keep 規則，Retrofit 升到 2.12.0
+- AdMob、Ad Manager adapter 自帶 Room 的 keep 規則：Google Mobile Ads SDK 帶進的舊版 WorkManager，其 Room 規則沒有保留資料庫的建構子，App 用 R8 full mode 壓縮後會一啟動就當在 `WorkDatabase`
+- 還在 5.6.5 以前的 App：升級到 5.6.6，或在 App 的 ProGuard 檔加上 [R8 full mode](https://aotter.gitbook.io/android/android/get-started/proguard#r8-full-mode) 的兩條規則，以及 [Proguard](https://aotter.gitbook.io/android/integration-of-third-party-ad-network/admob/proguard) 列出的 Room 規則
+
+### 2026/11/05 - Mediation `5.6.5`
 - 搭配 `trek-ads` 5.6.5
 - AdMob、Ad Manager 原生廣告 extras 新增 `adType`，表示廣告所屬的 Trek 版位類型：`NATIVE`（Native Ad 版位）、`NATIVE_MULTIMEDIA`（Native Multimedia Ad 版位）、`BANNER`；其他版位類型不帶這個 key
 - Trek 沒有廣告可填時回報 `ERROR_CODE_NO_FILL`，其他失敗回報 `ERROR_CODE_INTERNAL_ERROR`
@@ -41,6 +47,7 @@ mediation 套件的 POM 會宣告配對的 `trek-ads` 版本，由 Gradle 自動
 # 版本表
 | Mediation version | trek-ads version | minSdkVersion | Release Date |
 | :---------------: | :--------------: | :-----------: | ------------ |
+| 5.6.6 | 5.6.6 | 23 | 2026/11/17 |
 | 5.6.5 | 5.6.5 | 23 | 2026/11/05 |
 | 5.6.4 | 5.6.4 | 23 | 2026/10/22 |
 | 5.6.3 | 5.6.2 | 23 | 2026/08/28 |
